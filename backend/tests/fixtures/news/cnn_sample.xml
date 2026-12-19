@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>Contoh CNN</title>
+    <item>
+      <title><![CDATA[Harga Pangan Naik Jelang Natal]]></title>
+      <link>https://www.cnnindonesia.com/ekonomi/20261219100000-1/harga-pangan-naik-jelang-natal</link>
+      <pubDate>Sat, 19 Dec 2026 10:00:00 +0700</pubDate>
+      <description><![CDATA[<img src="https://cdn.example/foto.jpg"/> Harga beras dan telur naik di pasar tradisional.]]></description>
+      <content:encoded><![CDATA[Harga beras dan telur naik di pasar tradisional &amp; modern.]]></content:encoded>
+    </item>
+    <item>
+      <title><![CDATA[Tim Nasional Latihan Pagi Ini]]></title>
+      <link>https://www.cnnindonesia.com/olahraga/20261218090000-2/tim-nasional-latihan-pagi-ini</link>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0700</pubDate>
+      <description><![CDATA[Skuad berkumpul di Senayan untuk sesi latihan.]]></description>
+    </item>
+    <item>
+      <title><![CDATA[Item Tanpa Tautan]]></title>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0700</pubDate>
+      <description><![CDATA[Tidak memiliki link.]]></description>
+    </item>
+  </channel>
+</rss>

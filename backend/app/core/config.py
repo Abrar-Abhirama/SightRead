@@ -15,6 +15,7 @@ class Settings(BaseSettings):
     cors_origins: list[str] = ["http://localhost:3000"]
     max_upload_bytes: int = 5 * 1024 * 1024
     ocr_languages: str = "ind+eng"
+    news_cache_ttl_seconds: float = 600.0
 
 
 @lru_cache

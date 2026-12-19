@@ -3,6 +3,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.api.health import router as health_router
+from app.api.news import router as news_router
 from app.api.ocr import router as ocr_router
 from app.core.config import get_settings
 from app.core.errors import AppError
@@ -27,6 +28,7 @@ def create_app() -> FastAPI:
 
     app.include_router(health_router)
     app.include_router(ocr_router)
+    app.include_router(news_router)
     return app
 
 

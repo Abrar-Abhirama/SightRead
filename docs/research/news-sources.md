@@ -23,6 +23,8 @@ Dokumen ini mencatat hasil riset sumber berita untuk News Reader (Phase 5, tugas
 
 ## Ketentuan Penggunaan Konten
 
+Keputusan pemilik proyek: aplikasi ini hanya dipakai untuk kebutuhan pribadi dan tidak dipublikasikan sebagai layanan web publik. Dengan dasar itu, pengambilan feed RSS dan penampilan judul, ringkasan, dan tautan dianggap dapat diterima. Keputusan ini perlu ditinjau ulang jika aplikasi dipublikasikan.
+
 Ketentuan penggunaan konten dari masing-masing sumber belum dapat diverifikasi sepenuhnya. Halaman syarat dan ketentuan CNN Indonesia dan Tempo tidak dapat diakses dari pemeriksaan otomatis (sebagian mengembalikan 403 atau 404). Karena itu aplikasi mengambil pendekatan konservatif:
 
 - Aplikasi **tidak** mengambil atau menampilkan isi artikel lengkap. Yang ditampilkan hanya judul, ringkasan dari feed, tanggal, nama sumber, dan tautan ke artikel asli (Section 2.2 `PROJECT_CONTEXT.md`).

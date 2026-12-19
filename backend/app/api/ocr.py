@@ -34,7 +34,10 @@ async def extract_text(
 
     started = time.perf_counter()
     prepared = await run_in_threadpool(run_pipeline, validated.pixels, get_preset(preprocessing))
-    output = await run_in_threadpool(engine.recognize, prepared.image)
+    try:
+        output = await run_in_threadpool(engine.recognize, prepared.image)
+    except Exception as exc:
+        raise AppError(500, "ocr_failed", "Mesin OCR gagal memproses gambar.") from exc
     processing_ms = round((time.perf_counter() - started) * 1000)
 
     if not output.text:

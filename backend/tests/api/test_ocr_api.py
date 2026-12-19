@@ -9,7 +9,7 @@ from httpx import Response
 from app.api.ocr import get_ocr_engine
 from app.core.config import Settings, get_settings
 from app.main import create_app
-from app.services.ocr.base import OcrOutput
+from app.services.ocr.base import OcrEngine, OcrOutput
 
 FIXTURES = Path(__file__).parent.parent / "fixtures"
 
@@ -34,7 +34,7 @@ def make_client() -> Iterator[ClientFactory]:
     app = create_app()
 
     def configure(
-        engine: FakeEngine | None = None,
+        engine: OcrEngine | None = None,
         settings: Settings | None = None,
     ) -> TestClient:
         app.dependency_overrides.clear()
@@ -136,3 +136,24 @@ def test_extract_rejects_unknown_preprocessing_preset(make_client: ClientFactory
 
     assert response.status_code == 400
     assert response.json()["error"]["code"] == "unknown_preprocessing"
+
+
+class FailingEngine:
+    name = "failing"
+    version = "0.0"
+
+    def recognize(self, image: np.ndarray) -> OcrOutput:
+        raise RuntimeError("engine crashed")
+
+
+def test_extract_reports_engine_failure_as_structured_error(
+    make_client: ClientFactory,
+) -> None:
+    client = make_client(engine=FailingEngine())
+
+    response = _upload(
+        client, "label.png", (FIXTURES / "label_clear.png").read_bytes(), "image/png"
+    )
+
+    assert response.status_code == 500
+    assert response.json()["error"]["code"] == "ocr_failed"

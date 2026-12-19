@@ -20,6 +20,7 @@ docs/       Arsitektur, API, dan dokumentasi penelitian
 
 - Node.js 22 atau lebih baru
 - Python 3.11 atau lebih baru, dan [uv](https://docs.astral.sh/uv/)
+- Tesseract OCR dengan bahasa `ind` dan `eng`. Di macOS: `brew install tesseract tesseract-lang`. Di Debian/Ubuntu: `sudo apt install tesseract-ocr tesseract-ocr-eng tesseract-ocr-ind`
 - Docker (opsional, untuk menjalankan dengan Docker Compose)
 
 ## Menjalankan Secara Lokal
@@ -43,6 +44,8 @@ npm run dev
 Buka `http://localhost:3000`. Dashboard di `/dashboard` menampilkan status koneksi ke backend.
 
 Dokumentasi API interaktif tersedia di `http://localhost:8000/docs`.
+
+Endpoint utama OCR: `POST /api/ocr/extract` (multipart, field `file`, JPG atau PNG, maksimal 5 MB).
 
 ## Menjalankan dengan Docker Compose
 

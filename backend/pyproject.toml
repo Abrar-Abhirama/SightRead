@@ -7,6 +7,11 @@ dependencies = [
     "fastapi>=0.115",
     "uvicorn[standard]>=0.30",
     "pydantic-settings>=2.4",
+    "opencv-python-headless>=5.1.0.95",
+    "numpy>=2.4.6",
+    "pillow>=13.0.0",
+    "pytesseract>=0.3.13",
+    "python-multipart>=0.0.37",
 ]
 
 [dependency-groups]
@@ -39,3 +44,7 @@ select = ["E", "F", "I", "B", "UP"]
 python_version = "3.11"
 strict = true
 files = ["app", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["pytesseract", "pytesseract.*"]
+ignore_missing_imports = true

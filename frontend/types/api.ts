@@ -4,5 +4,8 @@ export type HealthResponse = {
 };
 
 export type ApiErrorBody = {
-  detail: string;
+  error: {
+    code: string;
+    message: string;
+  };
 };

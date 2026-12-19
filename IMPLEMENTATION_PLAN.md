@@ -419,3 +419,4 @@ Keputusan berikut belum ditentukan di `PROJECT_CONTEXT.md`. Sampai ada konfirmas
 |---|---|
 | 2026-12-19 | Draft awal dibuat dari `PROJECT_CONTEXT.md` v1.1 |
 | 2026-12-19 | Phase 1 selesai: struktur folder, Next.js + FastAPI, health check frontend-backend, CORS, lint/typecheck/test, Docker Compose |
+| 2026-12-19 | Phase 2 selesai: upload dan validasi gambar, OCR Tesseract, editor hasil, error/loading state. Kamera (FR-002), salin, dan unduh hasil belum dikerjakan |

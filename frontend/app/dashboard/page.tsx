@@ -13,6 +13,9 @@ export default function DashboardPage() {
       >
         Scan &amp; Read
       </Link>
+      <Link href="/news" className="w-fit underline underline-offset-4">
+        Berita
+      </Link>
     </main>
   );
 }

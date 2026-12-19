@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { ImagePreview } from "@/features/ocr/ImagePreview";
 import { OcrResultView } from "@/features/ocr/OcrResultView";
 import { UploadPanel } from "@/features/ocr/UploadPanel";
 import { useOcr } from "@/hooks/useOcr";
+import { addOcrHistory } from "@/lib/ocr-history";
 import { validateImageFile } from "@/lib/image-validation";
 
 export function ScanWorkflow() {
@@ -13,6 +14,13 @@ export function ScanWorkflow() {
   const [validationError, setValidationError] = useState<string | null>(null);
   const [edits, setEdits] = useState<string | null>(null);
   const { state, run, reset } = useOcr();
+  const recordedResult = useRef<unknown>(null);
+
+  useEffect(() => {
+    if (state.kind !== "success" || recordedResult.current === state.result) return;
+    recordedResult.current = state.result;
+    addOcrHistory(state.result);
+  }, [state]);
 
   const isProcessing = state.kind === "processing";
 

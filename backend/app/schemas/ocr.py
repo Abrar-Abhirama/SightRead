@@ -12,5 +12,6 @@ class OcrExtractResponse(BaseModel):
     confidence: float | None
     processing_ms: int
     engine: str
+    preprocessing: str
     engine_version: str
     image: ImageInfo

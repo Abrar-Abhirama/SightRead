@@ -1,0 +1,10 @@
+{
+  "id": "E2",
+  "description": "Grayscale + Otsu thresholding, Tesseract",
+  "dataset": {"images": "research/dataset", "ground_truth": "research/ground_truth"},
+  "preprocessing": [
+    {"name": "grayscale", "params": {}},
+    {"name": "otsu_threshold", "params": {}}
+  ],
+  "ocr": {"engine": "tesseract", "languages": "ind+eng"}
+}

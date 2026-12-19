@@ -25,7 +25,7 @@ class TesseractEngine:
             raise AppError(503, "ocr_engine_unavailable", "Tesseract OCR tidak ditemukan.") from exc
 
     def recognize(self, image: np.ndarray) -> OcrOutput:
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB) if image.ndim == 3 else image
         try:
             data = pytesseract.image_to_data(rgb, lang=self._languages, output_type=Output.DICT)
         except pytesseract.TesseractNotFoundError as exc:

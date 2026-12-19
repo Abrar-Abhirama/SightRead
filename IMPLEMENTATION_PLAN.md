@@ -419,4 +419,7 @@ Keputusan berikut belum ditentukan di `PROJECT_CONTEXT.md`. Sampai ada konfirmas
 |---|---|
 | 2026-12-19 | Draft awal dibuat dari `PROJECT_CONTEXT.md` v1.1 |
 | 2026-12-19 | Phase 1 selesai: struktur folder, Next.js + FastAPI, health check frontend-backend, CORS, lint/typecheck/test, Docker Compose |
-| 2026-12-19 | Phase 2 selesai: upload dan validasi gambar, OCR Tesseract, editor hasil, error/loading state. Kamera (FR-002), salin, dan unduh hasil belum dikerjakan |
+| 2026-12-19 | Phase 2 selesai: upload dan validasi gambar, OCR Tesseract, editor hasil, error/loading state. Salin dan unduh .txt (FR-011, FR-012) ditambahkan. Kamera (FR-002) belum dikerjakan |
+| 2026-12-19 | Uji manual dengan foto kemasan obat (Decadryl): teks utama terbaca, tapi judul besar terlewat dan beberapa kata salah baca. Ini menjadi bukti kebutuhan preprocessing di Phase 3 |
+| 2026-12-19 | Phase 4 selesai: pembacaan suara (Web Speech API) dengan play, jeda, lanjut, hentikan, kecepatan tersimpan di localStorage, pilihan suara id-ID, fallback browser tanpa dukungan, pemecahan teks panjang per kalimat. Vitest dan Testing Library dipasang untuk frontend. Diuji dengan mock speechSynthesis dan di browser |
+| 2026-12-19 | Phase 3 selesai: preprocessing (grayscale, Otsu, median, adaptive, CLAHE, deskew) dengan preset E1-E5, dataset sintetis 60 dokumen dengan ground truth, metrik CER/WER, runner dan laporan. E1-E6 sudah dijalankan (E6 memakai preprocessing E2 dengan EasyOCR). Hasil lihat docs/research/results.md |

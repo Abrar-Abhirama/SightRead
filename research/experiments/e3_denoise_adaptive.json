@@ -1,0 +1,11 @@
+{
+  "id": "E3",
+  "description": "Median denoising + adaptive thresholding, Tesseract",
+  "dataset": {"images": "research/dataset", "ground_truth": "research/ground_truth"},
+  "preprocessing": [
+    {"name": "grayscale", "params": {}},
+    {"name": "median_blur", "params": {"ksize": 3}},
+    {"name": "adaptive_threshold", "params": {"block_size": 31, "c": 10}}
+  ],
+  "ocr": {"engine": "tesseract", "languages": "ind+eng"}
+}

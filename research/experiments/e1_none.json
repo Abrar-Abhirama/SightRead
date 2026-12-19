@@ -1,0 +1,7 @@
+{
+  "id": "E1",
+  "description": "Tanpa preprocessing, Tesseract",
+  "dataset": {"images": "research/dataset", "ground_truth": "research/ground_truth"},
+  "preprocessing": [],
+  "ocr": {"engine": "tesseract", "languages": "ind+eng"}
+}

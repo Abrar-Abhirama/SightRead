@@ -1,0 +1,11 @@
+{
+  "id": "E5",
+  "description": "Deskewing + adaptive thresholding, Tesseract",
+  "dataset": {"images": "research/dataset", "ground_truth": "research/ground_truth"},
+  "preprocessing": [
+    {"name": "grayscale", "params": {}},
+    {"name": "deskew", "params": {"max_angle": 15.0}},
+    {"name": "adaptive_threshold", "params": {"block_size": 31, "c": 10}}
+  ],
+  "ocr": {"engine": "tesseract", "languages": "ind+eng"}
+}

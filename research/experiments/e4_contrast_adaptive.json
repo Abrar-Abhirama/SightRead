@@ -1,0 +1,11 @@
+{
+  "id": "E4",
+  "description": "CLAHE contrast enhancement + adaptive thresholding, Tesseract",
+  "dataset": {"images": "research/dataset", "ground_truth": "research/ground_truth"},
+  "preprocessing": [
+    {"name": "grayscale", "params": {}},
+    {"name": "clahe", "params": {"clip_limit": 2.0, "tile_grid": 8}},
+    {"name": "adaptive_threshold", "params": {"block_size": 31, "c": 10}}
+  ],
+  "ocr": {"engine": "tesseract", "languages": "ind+eng"}
+}

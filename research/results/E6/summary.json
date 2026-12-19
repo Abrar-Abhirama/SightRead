@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "experiment": "E6",
+    "description": "Konfigurasi preprocessing terbaik dari E1-E5 (Grayscale + Otsu, rata-rata CER terendah) dengan EasyOCR",
+    "documents": 60,
+    "success_rate": 100.0,
+    "mean_cer": 11.853,
+    "median_cer": 1.9951,
+    "mean_wer": 20.3338,
+    "mean_processing_ms": 1662.39
+  },
+  "config": {
+    "id": "E6",
+    "description": "Konfigurasi preprocessing terbaik dari E1-E5 (Grayscale + Otsu, rata-rata CER terendah) dengan EasyOCR",
+    "dataset": {
+      "images": "research/dataset",
+      "ground_truth": "research/ground_truth"
+    },
+    "preprocessing": [
+      {
+        "name": "grayscale",
+        "params": {}
+      },
+      {
+        "name": "otsu_threshold",
+        "params": {}
+      }
+    ],
+    "ocr": {
+      "engine": "easyocr",
+      "languages": [
+        "id",
+        "en"
+      ]
+    }
+  },
+  "run_at_utc": "2026-12-19T13:53:41+00:00",
+  "code_commit": "df79e7469c4aee3360a830f555993552deef2628",
+  "dataset_sha256": "59f28e2b2784e908361b9206e143c4f8c43fbd1ec8d331c6d05cfe693b176816",
+  "ground_truth_sha256": "dbfb4a2b8db9499c1f859a7b55b70e5c93b0b462cf00672a316dd3509966feee",
+  "versions": {
+    "python": "3.12.16",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "pytesseract": "0.3.13",
+    "ocr_engine": "easyocr",
+    "ocr_engine_version": "1.7.2"
+  }
+}

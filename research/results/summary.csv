@@ -1,0 +1,7 @@
+experiment,description,documents,success_rate,mean_cer,median_cer,mean_wer,mean_processing_ms
+E1,"Tanpa preprocessing, Tesseract",60,93.33,10.3963,0.0,14.5713,178.84
+E2,"Grayscale + Otsu thresholding, Tesseract",60,93.33,10.3747,0.0,14.8302,155.86
+E3,"Median denoising + adaptive thresholding, Tesseract",60,83.33,24.8143,0.9852,29.5275,159.9
+E4,"CLAHE contrast enhancement + adaptive thresholding, Tesseract",60,80.0,26.3194,0.0,29.0127,163.44
+E5,"Deskewing + adaptive thresholding, Tesseract",60,91.67,18.8291,0.0,22.3333,198.87
+E6,"Konfigurasi preprocessing terbaik dari E1-E5 (Grayscale + Otsu, rata-rata CER terendah) dengan EasyOCR",60,100.0,11.853,1.9951,20.3338,1662.39

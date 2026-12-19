@@ -108,3 +108,31 @@ def test_extract_rejects_empty_upload(make_client: ClientFactory) -> None:
 
     assert response.status_code == 400
     assert response.json()["error"]["code"] == "empty_file"
+
+
+def test_extract_applies_known_preprocessing_preset(make_client: ClientFactory) -> None:
+    client = make_client(engine=FakeEngine("OBAT"))
+    data = (FIXTURES / "label_clear.png").read_bytes()
+
+    response = client.post(
+        "/api/ocr/extract",
+        data={"preprocessing": "denoise_adaptive"},
+        files={"file": ("label.png", data, "image/png")},
+    )
+
+    assert response.status_code == 200
+    assert response.json()["preprocessing"] == "denoise_adaptive"
+
+
+def test_extract_rejects_unknown_preprocessing_preset(make_client: ClientFactory) -> None:
+    client = make_client(engine=FakeEngine("OBAT"))
+    data = (FIXTURES / "label_clear.png").read_bytes()
+
+    response = client.post(
+        "/api/ocr/extract",
+        data={"preprocessing": "tidak_ada"},
+        files={"file": ("label.png", data, "image/png")},
+    )
+
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "unknown_preprocessing"

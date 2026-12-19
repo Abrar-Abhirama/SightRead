@@ -1,0 +1,56 @@
+{
+  "summary": {
+    "experiment": "E5",
+    "description": "Deskewing + adaptive thresholding, Tesseract",
+    "documents": 60,
+    "success_rate": 91.67,
+    "mean_cer": 18.8291,
+    "median_cer": 0.0,
+    "mean_wer": 22.3333,
+    "mean_processing_ms": 198.87
+  },
+  "config": {
+    "id": "E5",
+    "description": "Deskewing + adaptive thresholding, Tesseract",
+    "dataset": {
+      "images": "research/dataset",
+      "ground_truth": "research/ground_truth"
+    },
+    "preprocessing": [
+      {
+        "name": "grayscale",
+        "params": {}
+      },
+      {
+        "name": "deskew",
+        "params": {
+          "max_angle": 15.0
+        }
+      },
+      {
+        "name": "adaptive_threshold",
+        "params": {
+          "block_size": 31,
+          "c": 10
+        }
+      }
+    ],
+    "ocr": {
+      "engine": "tesseract",
+      "languages": "ind+eng"
+    }
+  },
+  "run_at_utc": "2026-12-19T13:52:00+00:00",
+  "code_commit": "df79e7469c4aee3360a830f555993552deef2628",
+  "dataset_sha256": "59f28e2b2784e908361b9206e143c4f8c43fbd1ec8d331c6d05cfe693b176816",
+  "ground_truth_sha256": "dbfb4a2b8db9499c1f859a7b55b70e5c93b0b462cf00672a316dd3509966feee",
+  "versions": {
+    "python": "3.12.16",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "opencv": "5.1.0",
+    "numpy": "2.5.5",
+    "pytesseract": "0.3.13",
+    "ocr_engine": "tesseract",
+    "ocr_engine_version": "5.5.5"
+  }
+}

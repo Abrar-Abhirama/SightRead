@@ -54,6 +54,26 @@ cp .env.example .env
 docker compose up --build
 ```
 
+## Eksperimen Preprocessing (Phase 3)
+
+Dataset sintetis dan ground truth dibuat ulang dengan:
+
+```bash
+cd backend
+uv run python ../research/dataset/generate_dataset.py
+```
+
+Jalankan eksperimen (E6 memerlukan grup `experiments` untuk EasyOCR), lalu buat ringkasan dan grafik:
+
+```bash
+cd backend
+uv run python ../research/experiments/run_experiment.py ../research/experiments/e1_none.json
+uv run --group experiments python ../research/experiments/run_experiment.py ../research/experiments/e6_easyocr_best.json
+uv run python ../research/evaluation/report.py
+```
+
+Metodologi, dataset, dan hasil ada di `docs/research/`.
+
 ## Pengujian dan Pemeriksaan Kode
 
 Backend:
@@ -72,6 +92,7 @@ cd frontend
 npm run lint
 npm run typecheck
 npm run format:check
+npm test
 ```
 
 ## Catatan
